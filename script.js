@@ -247,14 +247,89 @@ function communityPage(){
     </section>
   </section>`;
 }
+// ===== Спільне сховище анкет і сторінка «Адмін» =====
+// Налаштування беруться з config.js: адреса Google Apps Script і Gmail адміністратора.
+const CFG=window.CS2_CONFIG||{};
+const isAdmin=()=>{const u=curUser();return !!(u&&CFG.adminEmail&&u.email===CFG.adminEmail.trim().toLowerCase())};
+
+// POST-запит через XMLHttpRequest; у відповідь чекаємо JSON.
+function postForm(url,params,callback){
+  const request=new XMLHttpRequest();
+  request.open('POST',url,true);
+  request.setRequestHeader('Content-Type','application/x-www-form-urlencoded; charset=UTF-8');
+  request.onreadystatechange=function(){
+    if(request.readyState!==4)return;
+    let answer=null;
+    try{answer=JSON.parse(request.responseText)}catch{}
+    callback(request.status===200&&answer!==null&&answer.ok!==false,answer&&answer.message,answer);
+  };
+  request.send(params);
+}
+
+// Анкета надсилається на PHP (працює в XAMPP) і в Google Таблицю (працює на GitHub Pages).
+// Достатньо, щоб збереглося хоча б в одному місці.
+function sendSurvey(data,callback){
+  const params=new URLSearchParams(data).toString(),targets=['api/save-survey.php'];
+  if(CFG.surveyUrl)targets.push(CFG.surveyUrl);
+  let left=targets.length,saved=false,message='';
+  targets.forEach(url=>postForm(url,params,(ok,text)=>{
+    if(ok){saved=true;message=message||text}
+    if(--left>0)return;
+    if(saved)callback(true,message);
+    else callback(false,CFG.surveyUrl?'Не вдалося надіслати анкету. Перевірте інтернет і спробуйте ще раз.':'Анкету не збережено: на цьому хостингу PHP не виконується, а Google Таблицю ще не підключено (див. README).');
+  }));
+}
+
+const adminKey={get(){try{return sessionStorage.getItem('cs2.adminKey')||''}catch{return ''}},set(v){try{sessionStorage.setItem('cs2.adminKey',v)}catch{}}};
+function adminPage(){
+  if(!isAdmin())return `<section class="wrap authgrid" style="grid-template-columns:1fr"><div class="card form reveal" style="max-width:560px"><h1 style="font-size:2.2rem">Адмін</h1><p class="muted">Ця сторінка доступна лише адміністратору. Увійдіть з адмінського Gmail.</p><div class="row"><a class="btn" href="#login">Увійти</a></div></div></section>`;
+  return `<section class="wrap sec" style="padding-top:2.5rem">
+    <div class="shead reveal"><div><p class="eyebrow"><i></i>ADMIN</p><h1 style="font-size:clamp(2rem,5vw,3rem)">Анкети гравців</h1><p>Усі анкети, які заповнили відвідувачі сайту: з розділу «Спільнота» і з «Анкети гравця».</p></div></div>
+    <form id="f-admin" class="card panel reveal row" style="align-items:center">
+      ${CFG.surveyUrl?`<input class="in" id="admin-key" type="password" autocomplete="current-password" placeholder="Ключ адміністратора" value="${esc(adminKey.get())}" style="max-width:320px" required>`:''}
+      <button class="btn" type="submit">Показати анкети</button>
+    </form>
+    <p class="hint" id="admin-status" role="status" style="margin-top:1rem"></p>
+    <div id="admin-table" style="margin-top:1rem"></div>
+  </section>`;
+}
+function showAnswers(list){
+  const cols=[['submitted_at','Дата'],['name','Ім’я'],['email','Email'],['mode','Режим'],['map','Карта'],['role','Роль'],['goal','Ціль'],['source','Звідки']];
+  const rows=[...list].reverse().map(a=>`<tr>${cols.map(([k])=>`<td>${esc(a[k]??'')}</td>`).join('')}</tr>`).join('');
+  $('#admin-status').textContent=`Анкет: ${list.length}. Оновлено о ${new Date().toLocaleTimeString('uk-UA')}.`;
+  $('#admin-table').innerHTML=list.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr>${cols.map(([,l])=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`:'<p class="empty">Анкет поки немає.</p>';
+}
+function loadAnswers(){
+  const status=$('#admin-status');if(!status||!isAdmin())return;
+  status.textContent='Завантаження...';
+  if(CFG.surveyUrl){
+    // Google Apps Script віддає анкети лише з правильним ключем адміністратора.
+    const key=$('#admin-key').value.trim();
+    postForm(CFG.surveyUrl,new URLSearchParams({action:'list',key}).toString(),(ok,message,answer)=>{
+      if(ok){adminKey.set(key);showAnswers(answer.answers||[])}
+      else{status.textContent=message||'Не вдалося отримати анкети.';$('#admin-table').innerHTML=''}
+    });
+  }else{
+    // Без Google Таблиці пробуємо PHP: json.php з ЛР8 віддає анкети з папки survey.
+    const request=new XMLHttpRequest();
+    request.open('GET','json.php',true);
+    request.onreadystatechange=function(){
+      if(request.readyState!==4)return;
+      try{showAnswers(JSON.parse(request.responseText))}
+      catch{status.textContent='Сховище анкет ще не підключене: на цьому хостингу немає PHP, а в config.js не вказано адресу Google Таблиці (див. README).'}
+    };
+    request.send();
+  }
+}
+
 function renderAuth(){
   const u=curUser();if(!$('#auth'))return;
-  $('#auth').innerHTML=u?`<a class="who hv" href="survey.html" aria-label="Мій профіль">${av(u.nick,30)}<span>${esc(u.nick)}</span></a><button class="btn btn-ghost btn-sm" type="button" data-act="logout">Вийти</button>`:'<a class="btn btn-ghost btn-sm" href="#login">Вхід</a><a class="btn btn-sm" href="#register">Реєстрація</a>';
+  $('#auth').innerHTML=u?`${isAdmin()?'<a class="btn btn-ghost btn-sm" href="index.html#admin">Адмін</a>':''}<a class="who hv" href="survey.html" aria-label="Мій профіль">${av(u.nick,30)}<span>${esc(u.nick)}</span></a><button class="btn btn-ghost btn-sm" type="button" data-act="logout">Вийти</button>`:'<a class="btn btn-ghost btn-sm" href="#login">Вхід</a><a class="btn btn-sm" href="#register">Реєстрація</a>';
 }
 function route(){
   const h=decodeURIComponent((location.hash||'').slice(1))||window.DEFAULT_PAGE||'home',[top,...rest]=h.split('-'),slug=rest.join('-');
   if(top!=='survey')editing=confirmDel=false;
-  const routes={home,players:playersPage,matches:matchesPage,maps:mapsPage,survey:surveyPage,community:communityPage,register:()=>curUser()?(location.href='survey.html',''):registerPage(),login:()=>curUser()?(location.href='survey.html',''):loginPage()};
+  const routes={home,players:playersPage,matches:matchesPage,maps:mapsPage,survey:surveyPage,community:communityPage,admin:adminPage,register:()=>curUser()?(location.href='survey.html',''):registerPage(),login:()=>curUser()?(location.href='survey.html',''):loginPage()};
   const html=routes[h]?routes[h]():top==='player'&&PBY[slug]?playerPage(PBY[slug]):top==='map'&&MAPBY[slug]?mapPage(MAPBY[slug]):`<section class="wrap authgrid" style="grid-template-columns:1fr"><div class="reveal"><h1>Сторінку не знайдено</h1><p class="lead" style="margin:1rem 0">Такої адреси немає на сайті.</p><a class="btn" href="index.html">На головну</a></div></section>`;
   if(!html&&curUser())return;
   const app=$('#app'),pr=$('#prog');
@@ -265,6 +340,7 @@ function route(){
   $$('#app .reveal').forEach((el,i)=>el.style.setProperty('--i',Math.min(i,14)));
   if(!RM&&(!window.LAB_MODE||window.LAB_MODE>=4))$$('[data-count]').forEach(el=>{const end=+el.dataset.count,dec=+el.dataset.dec||0,t0=performance.now();(function step(t){const k=Math.min(1,(t-t0)/1e3);el.textContent=(end*(1-Math.pow(1-k,3))).toFixed(dec);if(k<1)requestAnimationFrame(step)})(t0)});
   if(h==='players')updPlayers();
+  if(h==='admin'&&isAdmin()&&(!CFG.surveyUrl||adminKey.get()))loadAnswers();
   if(window.LAB_MODE===1)$$('#app a').forEach(a=>{a.removeAttribute('href');a.style.cursor='default'});
   if(window.LAB_MODE<5)$$('a[href="survey.html"]').forEach(a=>a.remove());
   if(lastTop!==h)scrollTo(0,0);
@@ -376,21 +452,15 @@ document.addEventListener('submit',async e=>{
   if(id==='server-survey'){
     const result=$('#server-survey-result');
     result.textContent='Надсилання...';
-    const request=new XMLHttpRequest();
-    request.open('POST','api/save-survey.php',true);
-    request.setRequestHeader('Content-Type','application/x-www-form-urlencoded; charset=UTF-8');
-    request.onreadystatechange=function(){
-      if(request.readyState!==4)return;
-      try{
-        const answer=JSON.parse(request.responseText);
-        result.textContent=request.status===200?answer.message:(answer.message||'Помилка під час збереження.');
-        if(request.status===200)e.target.reset();
-      }catch{result.textContent=request.status===405||request.status===404||isPhpSource(request.responseText)?'Анкету не збережено: на цьому хостингу PHP не виконується. Збереження працює на сервері з PHP (наприклад, у XAMPP).':'Сервер повернув незрозумілу відповідь.';}
-    };
-    const params=new URLSearchParams(new FormData(e.target)).toString();
-    request.send(params);
+    const data=Object.fromEntries(new FormData(e.target));
+    data.source='Спільнота';
+    sendSurvey(data,(ok,message)=>{
+      result.textContent=ok?(message||'Дякуємо! Анкету збережено.'):message;
+      if(ok)e.target.reset();
+    });
     return;
   }
+  if(id==='f-admin'){loadAnswers();return}
   if(id==='f-reg'){
     const nick=$('#r-nick').value.trim(),mail=$('#r-mail').value.trim().toLowerCase(),pw=$('#r-pw').value;
     if(!/^[A-Za-z0-9_]{3,16}$/.test(nick))return err('Нік має містити 3–16 символів: латиниця, цифри або підкреслення.');
@@ -413,6 +483,10 @@ document.addEventListener('submit',async e=>{
     const us=users(),c=curUser();if(!c)return;
     us[c.email].survey={mode:v('mode'),map:v('map'),role:v('role'),goal:v('goal'),at:Date.now()};
     store.set('cs2.users',us);editing=false;toast('Анкету збережено');route();scrollTo(0,0);
+    // Копія анкети йде в спільне сховище, щоб її побачив адміністратор.
+    const mode=MODES.find(x=>x.id===v('mode')),goal=GOALS.find(x=>x.id===v('goal'));
+    sendSurvey({name:c.nick,email:c.email,mode:mode?mode.n:v('mode'),map:MAPBY[v('map')]?.name||v('map'),role:v('role'),goal:goal?goal.n:v('goal'),source:'Анкета гравця'},
+      ok=>toast(ok?'Анкету збережено і надіслано адміністратору':'Анкету збережено в браузері, але не надіслано на сервер'));
   }
 });
 addEventListener('hashchange',route);
