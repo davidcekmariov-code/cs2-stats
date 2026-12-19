@@ -3,13 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>CS2 Stats — Гравці (ЛР3 Hover)</title>
+  <title>CS2 Stats — Матчі</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="boot" aria-hidden="true">
+  <svg width="54" height="54" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="16" r="10"/><path d="M16 2v7M16 23v7M2 16h7M23 16h7"/></svg>
+  <span>CS2 Stats</span>
+  <div class="boot-bar"></div>
+</div>
+<div id="prog"></div>
 <header class="site" id="site">
   <div class="wrap hdr">
     <a class="logo" href="index.html" aria-label="CS2 Stats, головна">
@@ -18,19 +24,21 @@
     </a>
     <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav">☰</button>
     <nav class="main" id="nav" aria-label="Основна навігація">
-      <a href="index.html" data-page="index.html">Головна</a><a href="players.html" data-page="players.html" aria-current="page">Гравці</a><a href="matches.html" data-page="matches.html">Матчі</a><a href="maps.html" data-page="maps.html">Карти</a>
+      <a href="index.html" data-page="index.html">Головна</a><a href="players.html" data-page="players.html">Гравці</a><a href="matches.html" data-page="matches.html" aria-current="page">Матчі</a><a href="maps.html" data-page="maps.html">Карти</a><a href="survey.html" data-page="survey.html">Анкета</a><a href="index.html#community" data-page="community">Спільнота</a>
+      <div class="auth" id="auth"></div>
     </nav>
   </div>
 </header>
 <main id="app" tabindex="-1"></main>
 <footer class="foot">
   <div class="wrap">
-    <p>Навчальний проєкт CS2 Stats, лабораторні роботи 1–5. Усі гравці, команди та цифри вигадані для демонстрації. Counter-Strike 2 є торговою маркою Valve, сайт із Valve не пов'язаний.</p>
+    <p>CS2 Stats — статистика та інформація про гру. Усі гравці, команди та цифри вигадані для демонстрації. Counter-Strike 2 є торговою маркою Valve, сайт із Valve не пов'язаний.</p>
     <div class="fi" id="fi"></div>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script>window.LAB_MODE = 3; window.DEFAULT_PAGE = "players";</script>
+<script>window.LAB_MODE = 5; window.DEFAULT_PAGE = "matches";</script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

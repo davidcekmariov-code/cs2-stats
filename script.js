@@ -203,6 +203,50 @@ function surveyView(u){
   <div class="row reveal" style="margin-top:1.6rem"><button class="btn" type="button" data-act="edit">Змінити анкету</button><button class="btn btn-ghost" type="button" data-act="del">${confirmDel?'Точно видалити?':'Видалити анкету'}</button></div></section>`;
 }
 
+
+function communityPage(){
+  return `<section class="wrap sec" style="padding-top:2.5rem">
+    <div class="shead reveal"><div><p class="eyebrow"><i></i>CS2 COMMUNITY</p><h1 style="font-size:clamp(2.2rem,5vw,3.5rem)">Спільнота</h1><p class="lead">Цікаве про гру, анкета гравця та зовнішні дані — усе в одному місці.</p></div></div>
+    <section class="card panel reveal" style="margin-top:1.5rem">
+      <p class="eyebrow"><i></i>FUN ZONE · ЛР7</p><h2>Трохи гумору</h2>
+      <p class="muted" style="margin:.5rem 0 1rem">Отримай випадковий жарт про Counter-Strike 2. Жарти підвантажуються з файлу jokes.txt через XMLHttpRequest.</p>
+      <div id="joke-output" class="card" style="padding:1.2rem;margin-bottom:1rem">Натисни кнопку, щоб прочитати жарт.</div>
+      <button class="btn" type="button" id="get-joke">Показати жарт</button>
+    </section>
+    <section class="card panel reveal" style="margin-top:1.5rem">
+      <p class="eyebrow"><i></i>PLAYER PROFILE · ЛР6–7</p><h2>Анкета гравця</h2>
+      <p class="muted" style="margin:.5rem 0 1rem">Розкажи трохи про себе. Анкета надсилається через XMLHttpRequest без перезавантаження сторінки і зберігається на сервері.</p>
+      <form id="server-survey" class="form">
+        <div class="field"><label for="lab-name">Ім’я або нікнейм</label><input class="in" id="lab-name" name="name" required maxlength="80"></div>
+        <div class="field"><label for="lab-email">Email</label><input class="in" id="lab-email" name="email" type="email" required></div>
+        <div class="field"><label for="lab-mode">Улюблений режим</label><select class="in" id="lab-mode" name="mode"><option>Змагальний</option><option>Прем’єр</option><option>Напарники</option><option>Deathmatch</option></select></div>
+        <div class="field"><label for="lab-map">Улюблена карта</label><select class="in" id="lab-map" name="map"><option>Mirage</option><option>Dust II</option><option>Inferno</option><option>Nuke</option><option>Ancient</option></select></div>
+        <div class="field"><label for="lab-role">Ігрова роль</label><select class="in" id="lab-role" name="role"><option>AWPer</option><option>Rifler</option><option>Entry</option><option>Support</option><option>IGL</option></select></div>
+        <div class="field"><label for="lab-goal">Ігрова ціль</label><input class="in" id="lab-goal" name="goal" required placeholder="Наприклад, покращити aim"></div>
+        <button class="btn" type="submit">Зберегти анкету</button><p class="hint" id="server-survey-result" role="status" style="margin-top:.7rem"></p>
+      </form>
+    </section>
+    <section class="card panel reveal" style="margin-top:1.5rem">
+      <p class="eyebrow"><i></i>JQUERY TABLE · ЛР7 БОНУС</p><h2>Таблиця з API</h2>
+      <p class="muted" style="margin:.5rem 0 1rem">Дані з lab.vntu.org/api-server/lab7.php завантажуються бібліотекою jQuery. Кнопка оновлює таблицю, а дві інші сортують її за іменем або фракцією.</p>
+      <div class="row"><button class="btn" type="button" id="jq-load">Оновити таблицю</button><button class="btn btn-ghost" type="button" data-sort="name">За іменем</button><button class="btn btn-ghost" type="button" data-sort="affiliation">За фракцією</button></div>
+      <p class="hint" id="jq-status" role="status" style="margin-top:.8rem">Натисни «Оновити таблицю», щоб отримати дані.</p>
+      <div id="jq-table" style="margin-top:1rem"></div>
+      <details style="margin-top:1rem"><summary>Чому jQuery?</summary><ul class="muted" style="margin:.6rem 0 0 1.2rem;line-height:1.7">
+        <li>Менше коду: один виклик <code>jQuery.getJSON()</code> замість цілого блоку з XMLHttpRequest, а JSON розбирається автоматично.</li>
+        <li>Однаково працює в різних браузерах, зокрема старих.</li>
+        <li>Зручно шукати й змінювати елементи сторінки: <code>jQuery('#id').text(...)</code>.</li>
+        <li>Готові обробники успіху й помилки: <code>.done()</code> і <code>.fail()</code>.</li>
+      </ul></details>
+    </section>
+    <section class="card panel reveal" style="margin-top:1.5rem">
+      <p class="eyebrow"><i></i>DATA SERVICE · ЛР8</p><h2>Зовнішні дані</h2>
+      <p class="muted" style="margin:.5rem 0 1rem">PHP отримує JSON з lab.vntu.org/api-server/lab8.php, перетворює його функцією json_decode() і зводить усі записи про людей в одну таблицю.</p>
+      <div class="row"><button class="btn" type="button" id="load-api">Завантажити дані</button><a class="btn btn-ghost" href="lab8.php">lab8.php</a><a class="btn btn-ghost" href="json.php">json.php</a><a class="btn btn-ghost" href="preview.php">preview.php</a></div>
+      <div id="api-output" style="margin-top:1rem"><p class="muted">Натисни кнопку, щоб отримати актуальну відповідь сервера.</p></div>
+    </section>
+  </section>`;
+}
 function renderAuth(){
   const u=curUser();if(!$('#auth'))return;
   $('#auth').innerHTML=u?`<a class="who hv" href="survey.html" aria-label="Мій профіль">${av(u.nick,30)}<span>${esc(u.nick)}</span></a><button class="btn btn-ghost btn-sm" type="button" data-act="logout">Вийти</button>`:'<a class="btn btn-ghost btn-sm" href="#login">Вхід</a><a class="btn btn-sm" href="#register">Реєстрація</a>';
@@ -210,7 +254,7 @@ function renderAuth(){
 function route(){
   const h=decodeURIComponent((location.hash||'').slice(1))||window.DEFAULT_PAGE||'home',[top,...rest]=h.split('-'),slug=rest.join('-');
   if(top!=='survey')editing=confirmDel=false;
-  const routes={home,players:playersPage,matches:matchesPage,maps:mapsPage,survey:surveyPage,register:()=>curUser()?(location.href='survey.html',''):registerPage(),login:()=>curUser()?(location.href='survey.html',''):loginPage()};
+  const routes={home,players:playersPage,matches:matchesPage,maps:mapsPage,survey:surveyPage,community:communityPage,register:()=>curUser()?(location.href='survey.html',''):registerPage(),login:()=>curUser()?(location.href='survey.html',''):loginPage()};
   const html=routes[h]?routes[h]():top==='player'&&PBY[slug]?playerPage(PBY[slug]):top==='map'&&MAPBY[slug]?mapPage(MAPBY[slug]):`<section class="wrap authgrid" style="grid-template-columns:1fr"><div class="reveal"><h1>Сторінку не знайдено</h1><p class="lead" style="margin:1rem 0">Такої адреси немає на сайті.</p><a class="btn" href="index.html">На головну</a></div></section>`;
   if(!html&&curUser())return;
   const app=$('#app'),pr=$('#prog');
@@ -243,9 +287,110 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>e.target.id==='pq'&&(pf.q=e.target.value,updPlayers()));
 document.addEventListener('change',e=>e.target.id==='psort'&&(pf.sort=e.target.value,updPlayers()));
+
+// Повідомлення, коли сайт відкрито на хостингу без PHP (наприклад, GitHub Pages).
+const NO_PHP='<p class="muted">На цьому хостингу PHP не виконується (GitHub Pages віддає лише статичні файли). Ця частина працює на сервері з PHP, наприклад у XAMPP.</p>';
+const isPhpSource=t=>t.trim().startsWith('<?php');
+
+// ЛР7: завантажуємо текстовий файл із жартами і показуємо випадковий.
+let jokes=[];
+function showJoke(){
+  const output=$('#joke-output');
+  if(jokes.length){output.textContent=jokes[Math.floor(Math.random()*jokes.length)];return}
+  output.textContent='Завантаження...';
+  const request=new XMLHttpRequest();
+  request.open('GET','jokes.txt',true);
+  request.onreadystatechange=function(){
+    if(request.readyState!==4)return;
+    if(request.status===200){
+      jokes=request.responseText.split('\n').map(line=>line.trim()).filter(line=>line!=='');
+      showJoke();
+    }else output.textContent='Не вдалося завантажити жарти (код '+request.status+').';
+  };
+  request.send();
+}
+
+// ЛР7, бонус: таблиця з API через jQuery.
+// У цьому файлі «$» уже зайнятий власною функцією пошуку, тому для jQuery пишемо повне ім'я jQuery(...).
+let people=[];
+function drawPeople(){
+  const columns=[];
+  people.forEach(person=>Object.keys(person).forEach(key=>{if(!columns.includes(key))columns.push(key)}));
+  const table=jQuery('<table class="tbl">'),head=jQuery('<tr>'),body=jQuery('<tbody>');
+  columns.forEach(key=>head.append(jQuery('<th>').text(key)));
+  people.forEach(person=>{
+    const row=jQuery('<tr>');
+    columns.forEach(key=>{
+      const value=person[key];
+      row.append(jQuery('<td>').text(value===undefined||value===null?'—':typeof value==='object'?JSON.stringify(value):value));
+    });
+    body.append(row);
+  });
+  table.append(jQuery('<thead>').append(head),body);
+  jQuery('#jq-table').empty().append(jQuery('<div class="tbl-wrap">').append(table));
+}
+function showPeople(data){
+  // API може віддати одразу масив або об'єкт, у якому лежить масив.
+  people=Array.isArray(data)?data:(Object.values(data||{}).find(Array.isArray)||[]);
+  jQuery('#jq-status').text('Оновлено о '+new Date().toLocaleTimeString('uk-UA')+'. Записів: '+people.length+'.');
+  drawPeople();
+}
+function loadPeople(){
+  if(!window.jQuery){$('#jq-status').textContent='Бібліотека jQuery не завантажилась.';return}
+  jQuery('#jq-status').text('Завантаження...');
+  // Спершу просимо дані в PHP-проксі на нашому сервері, а якщо його немає, звертаємося до API напряму.
+  jQuery.getJSON('api/lab7.php').done(showPeople).fail(function(){
+    jQuery.getJSON('http://lab.vntu.org/api-server/lab7.php').done(showPeople).fail(function(){
+      jQuery('#jq-status').text('Не вдалося отримати дані: сервер lab.vntu.org зараз не відповідає або браузер заблокував запит. Спробуй пізніше.');
+    });
+  });
+}
+
+document.addEventListener('click',e=>{
+  if(e.target.closest('#get-joke'))showJoke();
+  if(e.target.closest('#jq-load'))loadPeople();
+  const sortButton=e.target.closest('[data-sort]');
+  if(sortButton){
+    const key=sortButton.dataset.sort;
+    if(!people.length){$('#jq-status').textContent='Спочатку завантаж таблицю.';return}
+    people.sort((a,b)=>String(a[key]??'').localeCompare(String(b[key]??''),'uk'));
+    drawPeople();
+  }
+  if(e.target.closest('#load-api')){
+    const output=$('#api-output');
+    output.textContent='Завантаження даних...';
+    const request=new XMLHttpRequest();
+    request.open('GET','lab8.php?part=table',true);
+    request.onreadystatechange=function(){
+      if(request.readyState!==4)return;
+      if(isPhpSource(request.responseText)||request.status===404)output.innerHTML=NO_PHP;
+      else output.innerHTML=request.responseText||'<p class="muted">Не вдалося отримати дані. Перевір інтернет або доступність API.</p>';
+    };
+    request.send();
+  }
+});
+
 document.addEventListener('submit',async e=>{
   e.preventDefault();
   const id=e.target.id,err=m=>($('#ferr').textContent=m);
+  if(id==='server-survey'){
+    const result=$('#server-survey-result');
+    result.textContent='Надсилання...';
+    const request=new XMLHttpRequest();
+    request.open('POST','api/save-survey.php',true);
+    request.setRequestHeader('Content-Type','application/x-www-form-urlencoded; charset=UTF-8');
+    request.onreadystatechange=function(){
+      if(request.readyState!==4)return;
+      try{
+        const answer=JSON.parse(request.responseText);
+        result.textContent=request.status===200?answer.message:(answer.message||'Помилка під час збереження.');
+        if(request.status===200)e.target.reset();
+      }catch{result.textContent=request.status===405||request.status===404||isPhpSource(request.responseText)?'Анкету не збережено: на цьому хостингу PHP не виконується. Збереження працює на сервері з PHP (наприклад, у XAMPP).':'Сервер повернув незрозумілу відповідь.';}
+    };
+    const params=new URLSearchParams(new FormData(e.target)).toString();
+    request.send(params);
+    return;
+  }
   if(id==='f-reg'){
     const nick=$('#r-nick').value.trim(),mail=$('#r-mail').value.trim().toLowerCase(),pw=$('#r-pw').value;
     if(!/^[A-Za-z0-9_]{3,16}$/.test(nick))return err('Нік має містити 3–16 символів: латиниця, цифри або підкреслення.');
