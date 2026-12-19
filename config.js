@@ -4,5 +4,5 @@ window.CS2_CONFIG = {
   // Поки її немає, анкети зберігаються лише через PHP (у XAMPP).
   surveyUrl: '',
   // Gmail адміністратора: після входу з цієї адреси в меню з'являється сторінка «Адмін».
-  adminEmail: ''
+  adminEmail: 'davidchekmarov@gmail.com'
 };
