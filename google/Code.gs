@@ -5,11 +5,15 @@
 // Без цього ключа сторінка «Адмін» не покаже анкети.
 const ADMIN_KEY = 'ЗМІНІТЬ-МЕНЕ';
 
+// ID Google Таблиці (частина адреси між /d/ і /edit). Можна лишити порожнім,
+// якщо скрипт створено з самої таблиці через «Розширення → Apps Script».
+const SHEET_ID = '';
+
 const SHEET_NAME = 'Анкети';
 const HEADERS = ['Дата', 'Ім’я', 'Email', 'Режим', 'Карта', 'Роль', 'Ціль', 'Джерело'];
 
 function getSheet() {
-  const book = SpreadsheetApp.getActiveSpreadsheet();
+  const book = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
   let sheet = book.getSheetByName(SHEET_NAME);
   if (!sheet) {
     sheet = book.insertSheet(SHEET_NAME);
