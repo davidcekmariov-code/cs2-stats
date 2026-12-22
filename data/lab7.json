@@ -1,0 +1,14 @@
+[
+  {"name": "Дмитро Коваль", "nick": "kvasar", "affiliation": "Steppe Kings", "role": "AWPer", "rating": 1.34},
+  {"name": "Ларс Хольм", "nick": "frostbyte", "affiliation": "Polar Storm", "role": "Entry", "rating": 1.28},
+  {"name": "Матеуш Вуйцик", "nick": "nova7", "affiliation": "Iron Wolves", "role": "Rifler", "rating": 1.24},
+  {"name": "Руї Соуза", "nick": "viperr", "affiliation": "Neon Vipers", "role": "Lurker", "rating": 1.21},
+  {"name": "Томаш Рихтар", "nick": "mamba", "affiliation": "Black Mamba", "role": "AWPer", "rating": 1.19},
+  {"name": "Нілс Лааксонен", "nick": "northwind", "affiliation": "Polar Storm", "role": "Support", "rating": 1.12},
+  {"name": "Хав’єр Мільян", "nick": "cipher", "affiliation": "Neon Vipers", "role": "Entry", "rating": 1.10},
+  {"name": "Якуб Бондар", "nick": "brick", "affiliation": "Iron Wolves", "role": "Anchor", "rating": 1.07},
+  {"name": "Ітан Брукс", "nick": "ashen", "affiliation": "Crimson Tide", "role": "Support", "rating": 1.06},
+  {"name": "Андрій Мельник", "nick": "kobza", "affiliation": "Steppe Kings", "role": "IGL", "rating": 1.04},
+  {"name": "Джейк Морроу", "nick": "ricochet", "affiliation": "Crimson Tide", "role": "Rifler", "rating": 1.03},
+  {"name": "Ондржей Ружичка", "nick": "driftt", "affiliation": "Black Mamba", "role": "Lurker", "rating": 1.01}
+]

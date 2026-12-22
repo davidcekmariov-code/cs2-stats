@@ -11,8 +11,8 @@
 | ЛР1–ЛР5 | Головна, гравці, матчі, карти, анкета з реєстрацією | `index.html`, `players.html`, `matches.html`, `maps.html`, `survey.html`, `script.js`, `style.css` |
 | ЛР6 | Анкета зберігається на сервері у файлах JSON | `lab6.php`, папка `survey/` |
 | ЛР7 | Випадковий жарт з `jokes.txt` через XMLHttpRequest; анкета надсилається через XMLHttpRequest | `jokes.txt`, `api/save-survey.php`, розділ «Спільнота» у `script.js` |
-| ЛР7, бонус | Таблиця з `lab.vntu.org/api-server/lab7.php` через jQuery, кнопка оновлення, сортування за `name` і `affiliation` | `api/lab7.php`, розділ «Спільнота» у `script.js` |
-| ЛР8 | PHP отримує JSON з `lab.vntu.org/api-server/lab8.php`, `json_decode()`, усі записи про людей в одній таблиці | `lab8.php` |
+| ЛР7, бонус | Таблиця з власного файлу через jQuery, кнопка оновлення, сортування за `name` і `affiliation` | `data/lab7.json`, розділ «Спільнота» у `script.js` |
+| ЛР8 | PHP отримує JSON з відкритого REST API [JSONPlaceholder](https://jsonplaceholder.typicode.com/users) і з власного файлу, `json_decode()`, усі люди в одному масиві й одній таблиці | `lab8.php`, `data/lab8.json` |
 | ЛР8, бонус | `json.php` віддає анкети з ЛР6 у форматі JSON, `preview.php` отримує їх через `file_get_contents()` і будує таблицю | `json.php`, `preview.php` |
 
 ## Збереження анкет і сторінка «Адмін»
@@ -45,4 +45,4 @@ GitHub Pages показує лише статичні файли і не вик�
 3. У XAMPP Control Panel натисніть Start біля Apache.
 4. Відкрийте http://localhost/cs2stats/ і в меню виберіть «Спільнота».
 
-Навчальний сервер `lab.vntu.org` під час виконання роботи відповідав «502 Bad Gateway», тому таблиці з API показують повідомлення про недоступність сервера. Коли сервер запрацює, дані з'являться без змін у коді.
+Сервер `lab.vntu.org` з методичок не працює (502 Bad Gateway), тому з дозволу викладача замість нього використано відкритий API і власні файли з даними. На GitHub Pages таблицю ЛР8 збирає JavaScript з тих самих джерел, а на сервері з PHP це робить `lab8.php`.

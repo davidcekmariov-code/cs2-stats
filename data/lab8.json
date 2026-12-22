@@ -1,0 +1,11 @@
+{
+  "coaches": [
+    {"name": "Олег Савчук", "affiliation": "Steppe Kings", "city": "Київ", "email": "savchuk@example.com"},
+    {"name": "Ерік Лунд", "affiliation": "Polar Storm", "city": "Стокгольм", "email": "lund@example.com"},
+    {"name": "Пьотр Зелінський", "affiliation": "Iron Wolves", "city": "Краків", "email": "zielinski@example.com"}
+  ],
+  "analysts": [
+    {"name": "Марта Гнатюк", "affiliation": "Steppe Kings", "city": "Львів", "email": "hnatiuk@example.com"},
+    {"name": "Інеш Перейра", "affiliation": "Neon Vipers", "city": "Лісабон", "email": "pereira@example.com"}
+  ]
+}

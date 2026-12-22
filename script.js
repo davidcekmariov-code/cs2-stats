@@ -227,8 +227,8 @@ function communityPage(){
       </form>
     </section>
     <section class="card panel reveal" style="margin-top:1.5rem">
-      <p class="eyebrow"><i></i>JQUERY TABLE · ЛР7 БОНУС</p><h2>Таблиця з API</h2>
-      <p class="muted" style="margin:.5rem 0 1rem">Дані з lab.vntu.org/api-server/lab7.php завантажуються бібліотекою jQuery. Кнопка оновлює таблицю, а дві інші сортують її за іменем або фракцією.</p>
+      <p class="eyebrow"><i></i>JQUERY TABLE · ЛР7 БОНУС</p><h2>Гравці та фракції</h2>
+      <p class="muted" style="margin:.5rem 0 1rem">Дані з файлу data/lab7.json завантажуються бібліотекою jQuery без перезавантаження сторінки. Кнопка оновлює таблицю, а дві інші сортують її за іменем (name) або фракцією (affiliation), тобто командою.</p>
       <div class="row"><button class="btn" type="button" id="jq-load">Оновити таблицю</button><button class="btn btn-ghost" type="button" data-sort="name">За іменем</button><button class="btn btn-ghost" type="button" data-sort="affiliation">За фракцією</button></div>
       <p class="hint" id="jq-status" role="status" style="margin-top:.8rem">Натисни «Оновити таблицю», щоб отримати дані.</p>
       <div id="jq-table" style="margin-top:1rem"></div>
@@ -241,7 +241,7 @@ function communityPage(){
     </section>
     <section class="card panel reveal" style="margin-top:1.5rem">
       <p class="eyebrow"><i></i>DATA SERVICE · ЛР8</p><h2>Зовнішні дані</h2>
-      <p class="muted" style="margin:.5rem 0 1rem">PHP отримує JSON з lab.vntu.org/api-server/lab8.php, перетворює його функцією json_decode() і зводить усі записи про людей в одну таблицю.</p>
+      <p class="muted" style="margin:.5rem 0 1rem">Скрипт lab8.php отримує JSON з відкритого REST API (jsonplaceholder.typicode.com) і з власного файлу data/lab8.json, перетворює його функцією json_decode() і зводить усіх людей в одну таблицю.</p>
       <div class="row"><button class="btn" type="button" id="load-api">Завантажити дані</button><a class="btn btn-ghost" href="lab8.php">lab8.php</a><a class="btn btn-ghost" href="json.php">json.php</a><a class="btn btn-ghost" href="preview.php">preview.php</a></div>
       <div id="api-output" style="margin-top:1rem"><p class="muted">Натисни кнопку, щоб отримати актуальну відповідь сервера.</p></div>
     </section>
@@ -364,8 +364,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>e.target.id==='pq'&&(pf.q=e.target.value,updPlayers()));
 document.addEventListener('change',e=>e.target.id==='psort'&&(pf.sort=e.target.value,updPlayers()));
 
-// Повідомлення, коли сайт відкрито на хостингу без PHP (наприклад, GitHub Pages).
-const NO_PHP='<p class="muted">На цьому хостингу PHP не виконується (GitHub Pages віддає лише статичні файли). Ця частина працює на сервері з PHP, наприклад у XAMPP.</p>';
+// Хостинг без PHP (GitHub Pages) віддає не результат, а сам код PHP-файлу.
 const isPhpSource=t=>t.trim().startsWith('<?php');
 
 // ЛР7: завантажуємо текстовий файл із жартами і показуємо випадковий.
@@ -386,7 +385,7 @@ function showJoke(){
   request.send();
 }
 
-// ЛР7, бонус: таблиця з API через jQuery.
+// ЛР7, бонус: динамічна таблиця через jQuery.
 // У цьому файлі «$» уже зайнятий власною функцією пошуку, тому для jQuery пишемо повне ім'я jQuery(...).
 let people=[];
 function drawPeople(){
@@ -406,7 +405,7 @@ function drawPeople(){
   jQuery('#jq-table').empty().append(jQuery('<div class="tbl-wrap">').append(table));
 }
 function showPeople(data){
-  // API може віддати одразу масив або об'єкт, у якому лежить масив.
+  // У файлі може бути одразу масив або об'єкт, у якому лежить масив.
   people=Array.isArray(data)?data:(Object.values(data||{}).find(Array.isArray)||[]);
   jQuery('#jq-status').text('Оновлено о '+new Date().toLocaleTimeString('uk-UA')+'. Записів: '+people.length+'.');
   drawPeople();
@@ -414,12 +413,54 @@ function showPeople(data){
 function loadPeople(){
   if(!window.jQuery){$('#jq-status').textContent='Бібліотека jQuery не завантажилась.';return}
   jQuery('#jq-status').text('Завантаження...');
-  // Спершу просимо дані в PHP-проксі на нашому сервері, а якщо його немає, звертаємося до API напряму.
-  jQuery.getJSON('api/lab7.php').done(showPeople).fail(function(){
-    jQuery.getJSON('http://lab.vntu.org/api-server/lab7.php').done(showPeople).fail(function(){
-      jQuery('#jq-status').text('Не вдалося отримати дані: сервер lab.vntu.org зараз не відповідає або браузер заблокував запит. Спробуй пізніше.');
-    });
+  // Сервер lab.vntu.org з методички не працює, тому дані лежать у власному файлі data/lab7.json.
+  // cache:false змушує браузер щоразу брати свіжий файл, а не збережену копію.
+  jQuery.ajax({url:'data/lab7.json',dataType:'json',cache:false}).done(showPeople).fail(function(){
+    jQuery('#jq-status').text('Не вдалося завантажити файл data/lab7.json. Перевір інтернет і спробуй ще раз.');
   });
+}
+
+// ЛР8: основну роботу виконує lab8.php. GitHub Pages не запускає PHP, тому там
+// ті самі два джерела читає JavaScript і так само зводить людей в один масив.
+const LAB8_SOURCES=[['REST API','https://jsonplaceholder.typicode.com/users'],['Власний файл','data/lab8.json']];
+function getJson(url,callback){
+  const request=new XMLHttpRequest();
+  request.open('GET',url,true);
+  request.onreadystatechange=function(){
+    if(request.readyState!==4)return;
+    let data=null;
+    if(request.status===200)try{data=JSON.parse(request.responseText)}catch{}
+    callback(data);
+  };
+  request.send();
+}
+function loadLab8WithoutPhp(output){
+  const results=[];let left=LAB8_SOURCES.length;
+  LAB8_SOURCES.forEach(([title,url],index)=>getJson(url,data=>{
+    results[index]=data;
+    if(--left>0)return;
+    const all=[],errors=[];
+    LAB8_SOURCES.forEach(([source],i)=>{
+      if(!results[i]){errors.push(`<p class="muted">Не вдалося отримати дані: ${source}.</p>`);return}
+      // API віддає один масив людей, а у файлі їх кілька (coaches, analysts).
+      const groups=Array.isArray(results[i])?[results[i]]:Object.values(results[i]);
+      groups.flat().forEach(p=>all.push([p.name,p.company?.name||p.affiliation||'—',p.address?.city||p.city||'—',p.email||'—',source]));
+    });
+    output.innerHTML=`${errors.join('')}<p class="muted">Знайдено записів: ${all.length}. На GitHub Pages немає PHP, тому таблицю зібрав JavaScript; на сервері з PHP це робить lab8.php.</p>
+      <div class="tbl-wrap" style="margin-top:.8rem"><table class="tbl"><thead><tr><th>#</th><th>Ім’я</th><th>Команда / компанія</th><th>Місто</th><th>Email</th><th>Джерело</th></tr></thead><tbody>${all.map((row,i)=>`<tr><td>${i+1}</td>${row.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }));
+}
+function loadLab8(){
+  const output=$('#api-output');
+  output.textContent='Завантаження даних...';
+  const request=new XMLHttpRequest();
+  request.open('GET','lab8.php?part=table',true);
+  request.onreadystatechange=function(){
+    if(request.readyState!==4)return;
+    if(request.status===200&&!isPhpSource(request.responseText))output.innerHTML=request.responseText;
+    else loadLab8WithoutPhp(output);
+  };
+  request.send();
 }
 
 document.addEventListener('click',e=>{
@@ -432,18 +473,7 @@ document.addEventListener('click',e=>{
     people.sort((a,b)=>String(a[key]??'').localeCompare(String(b[key]??''),'uk'));
     drawPeople();
   }
-  if(e.target.closest('#load-api')){
-    const output=$('#api-output');
-    output.textContent='Завантаження даних...';
-    const request=new XMLHttpRequest();
-    request.open('GET','lab8.php?part=table',true);
-    request.onreadystatechange=function(){
-      if(request.readyState!==4)return;
-      if(isPhpSource(request.responseText)||request.status===404)output.innerHTML=NO_PHP;
-      else output.innerHTML=request.responseText||'<p class="muted">Не вдалося отримати дані. Перевір інтернет або доступність API.</p>';
-    };
-    request.send();
-  }
+  if(e.target.closest('#load-api'))loadLab8();
 });
 
 document.addEventListener('submit',async e=>{
