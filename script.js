@@ -211,7 +211,7 @@ function communityPage(){
       <p class="eyebrow"><i></i>FUN ZONE · ЛР7</p><h2>Трохи гумору</h2>
       <p class="muted" style="margin:.5rem 0 1rem">Отримай випадковий жарт про Counter-Strike 2. Жарти підвантажуються з файлу jokes.txt через XMLHttpRequest.</p>
       <div id="joke-output" class="card" style="padding:1.2rem;margin-bottom:1rem">Натисни кнопку, щоб прочитати жарт.</div>
-      <button class="btn" type="button" id="get-joke">Показати жарт</button>
+      <div class="row"><button class="btn" type="button" id="get-joke">Показати жарт</button><a class="btn btn-ghost" href="table.html">Таблиця jQuery</a><a class="btn btn-ghost" href="game.html">Міні-гра</a></div>
     </section>
     <section class="card panel reveal" style="margin-top:1.5rem">
       <p class="eyebrow"><i></i>PLAYER PROFILE · ЛР6–7</p><h2>Анкета гравця</h2>
@@ -227,24 +227,70 @@ function communityPage(){
       </form>
     </section>
     <section class="card panel reveal" style="margin-top:1.5rem">
-      <p class="eyebrow"><i></i>JQUERY TABLE · ЛР7 БОНУС</p><h2>Гравці та фракції</h2>
-      <p class="muted" style="margin:.5rem 0 1rem">Дані з файлу data/lab7.json завантажуються бібліотекою jQuery без перезавантаження сторінки. Кнопка оновлює таблицю, а дві інші сортують її за іменем (name) або фракцією (affiliation), тобто командою.</p>
-      <div class="row"><button class="btn" type="button" id="jq-load">Оновити таблицю</button><button class="btn btn-ghost" type="button" data-sort="name">За іменем</button><button class="btn btn-ghost" type="button" data-sort="affiliation">За фракцією</button></div>
-      <p class="hint" id="jq-status" role="status" style="margin-top:.8rem">Натисни «Оновити таблицю», щоб отримати дані.</p>
-      <div id="jq-table" style="margin-top:1rem"></div>
-      <details style="margin-top:1rem"><summary>Чому jQuery?</summary><ul class="muted" style="margin:.6rem 0 0 1.2rem;line-height:1.7">
-        <li>Менше коду: один виклик <code>jQuery.getJSON()</code> замість цілого блоку з XMLHttpRequest, а JSON розбирається автоматично.</li>
-        <li>Однаково працює в різних браузерах, зокрема старих.</li>
-        <li>Зручно шукати й змінювати елементи сторінки: <code>jQuery('#id').text(...)</code>.</li>
-        <li>Готові обробники успіху й помилки: <code>.done()</code> і <code>.fail()</code>.</li>
-      </ul></details>
-    </section>
-    <section class="card panel reveal" style="margin-top:1.5rem">
       <p class="eyebrow"><i></i>DATA SERVICE · ЛР8</p><h2>Зовнішні дані</h2>
       <p class="muted" style="margin:.5rem 0 1rem">Скрипт lab8.php отримує JSON з відкритого REST API (jsonplaceholder.typicode.com) і з власного файлу data/lab8.json, перетворює його функцією json_decode() і зводить усіх людей в одну таблицю.</p>
       <div class="row"><button class="btn" type="button" id="load-api">Завантажити дані</button><a class="btn btn-ghost" href="lab8.php">lab8.php</a><a class="btn btn-ghost" href="json.php">json.php</a><a class="btn btn-ghost" href="preview.php">preview.php</a></div>
       <div id="api-output" style="margin-top:1rem"><p class="muted">Натисни кнопку, щоб отримати актуальну відповідь сервера.</p></div>
     </section>
+  </section>`;
+}
+
+// ЛР7, бонус: окрема сторінка table.html з динамічною таблицею.
+function tablePage(){
+  return `<section class="wrap sec" style="padding-top:2.5rem">
+    <section class="card panel reveal">
+      <p class="eyebrow"><i></i>JQUERY TABLE · ЛР7 БОНУС</p><h1 style="font-size:clamp(1.8rem,4vw,2.6rem)">Гравці та фракції</h1>
+      <p class="muted" style="margin:.5rem 0 1rem">Дані з файлу data/lab7.json завантажуються бібліотекою jQuery без перезавантаження сторінки. Кнопка оновлює таблицю, а дві інші сортують її за іменем (name) або фракцією (affiliation), тобто командою.</p>
+      <div class="row"><button class="btn" type="button" id="jq-load">Оновити таблицю</button><button class="btn btn-ghost" type="button" data-sort="name">За іменем</button><button class="btn btn-ghost" type="button" data-sort="affiliation">За фракцією</button></div>
+      <p class="hint" id="jq-status" role="status" style="margin-top:.8rem">Натисни «Оновити таблицю», щоб отримати дані.</p>
+      <div id="jq-table" style="margin-top:1rem"></div>
+      <details style="margin-top:1rem"><summary>Чому jQuery?</summary><ul class="muted" style="margin:.6rem 0 0 1.2rem;line-height:1.7">
+        <li>Менше коду: один виклик <code>jQuery.ajax()</code> замість цілого блоку з XMLHttpRequest, а JSON розбирається автоматично.</li>
+        <li>Однаково працює в різних браузерах, зокрема старих.</li>
+        <li>Зручно шукати й змінювати елементи сторінки: <code>jQuery('#id').text(...)</code>.</li>
+        <li>Готові обробники успіху й помилки: <code>.done()</code> і <code>.fail()</code>.</li>
+      </ul></details>
+    </section>
+  </section>`;
+}
+
+// Сторінка bonus.html: які бонуси є в кожній методичці і де вони виконані.
+// PHP-файли на GitHub Pages не запускаються, тому там посилання ведуть на їхній код.
+const phpLink=f=>`<a class="lnk" href="${location.hostname.endsWith('github.io')?'https://github.com/davidcekmariov-code/cs2-stats/blob/main/'+f:f}">${f}</a>`;
+const pageLink=(f,t)=>`<a class="lnk" href="${f}">${t}</a>`;
+function bonusPage(){
+  const labs=[
+    ['ЛР1. Односторінковий сайт',[]],
+    ['ЛР2. Багатосторінковий сайт',[
+      ['Поділ сторінки на області за допомогою div-блоків','Верхній колонтитул, бокова колонка, основний вміст і нижній колонтитул є на кожній сторінці. Колонки зроблено на Flex: блоки <code>.layout</code> і <code>.side</code>.'],
+      ['Відповіді на запитання про теги','Усна частина захисту.']]],
+    ['ЛР3. Розміщення сайту',[
+      ['Запуск локального сервера (localhost), щонайменше 3 способи',`<ol style="margin:.4rem 0 0 1.2rem;padding:0;line-height:1.8"><li>Розширення Live Server у VS Code: правою кнопкою на index.html → Open with Live Server.</li><li>Python: <code>python -m http.server 8000</code></li><li>Node.js: <code>npx serve</code></li><li>PHP: <code>php -S localhost:8000</code></li><li>XAMPP: скопіювати сайт у <code>htdocs</code> і запустити Apache.</li></ol>`]]],
+    ['ЛР4. CSS',[
+      ['Меню-список','Меню сайту зроблено списком <code>ul.menu</code>: маркери прибрано, пункти стоять у рядок, фон змінюється під час наведення і натискання.'],
+      ['Сайт розміщено онлайн','GitHub Pages.']]],
+    ['ЛР5. JavaScript',[
+      ['Браузерна міні-гра',`${pageLink('game.html','Aim Trainer')}: влучай у мішені 30 секунд. Рахує влучання, промахи, реакцію та рекорд. Код у <code>game.js</code>.`],
+      ['Гра доступна за посиланням','Розміщена разом із сайтом на GitHub Pages.']]],
+    ['ЛР6. PHP',[
+      ['Хостинг з підтримкою PHP','Код готовий до розміщення. На GitHub Pages PHP не виконується.'],
+      ['HTML і PHP-функції в окремих файлах',`Функції у ${phpLink('inc/functions.php')}, HTML у папці <code>templates</code>, підключення через <code>require</code>.`],
+      ['Відповіді зберігаються в базі даних',`PDO і база SQLite, у ${phpLink('inc/config.php')} можна перемкнути на MySQL. Анкета: ${phpLink('lab6.php')}.`],
+      ['Сторінка з відповідями всіх користувачів',phpLink('admin.php')],
+      ['Захист логіном і паролем','Вхід зберігається у <code>$_SESSION</code>, пароль записано лише як хеш.'],
+      ['Експорт і видалення відповідей','Кнопки «Експорт у CSV», «Експорт у JSON» і «Видалити» на сторінці admin.php.']]],
+    ['ЛР7. AJAX',[
+      ['Окрема сторінка з динамічною таблицею на jQuery',`${pageLink('table.html','Таблиця jQuery')}. Дані з файлу data/lab7.json, бо сервер із методички недоступний.`],
+      ['Оновлення таблиці кнопкою','Кнопка «Оновити таблицю».'],
+      ['Два сортування','За іменем (<code>name</code>) і за фракцією (<code>affiliation</code>).'],
+      ['Переваги jQuery','Пояснення під таблицею.']]],
+    ['ЛР8. REST API та JSON',[
+      ['json.php: усі анкети у форматі JSON',`${phpLink('json.php')}: кожна анкета є окремим елементом масиву.`],
+      ['Читання збережених файлів ЛР6','json.php розбирає файли з папки <code>survey</code>.'],
+      ['preview.php: таблиця з даних json.php',`${phpLink('preview.php')} отримує JSON через <code>file_get_contents()</code>.`]]]
+  ];
+  return `<section class="wrap sec" style="padding-top:2.5rem"><div class="shead reveal"><div><h1 style="font-size:clamp(2rem,5vw,3rem)">Бонусні завдання</h1><p>Що просить кожна методичка і де це зроблено на сайті.</p></div></div>
+    ${labs.map(([title,items])=>`<section class="card panel reveal" style="margin-bottom:1rem"><h2>${title}</h2>${items.length?items.map(([name,text],i)=>`<div class="bonus"><b>${i+1}. ${name}</b><div class="muted">${text}</div></div>`).join(''):'<p class="muted" style="margin-top:.6rem">Бонусних завдань у методичці немає.</p>'}</section>`).join('')}
   </section>`;
 }
 // ===== Спільне сховище анкет і сторінка «Адмін» =====
@@ -329,7 +375,7 @@ function renderAuth(){
 function route(){
   const h=decodeURIComponent((location.hash||'').slice(1))||window.DEFAULT_PAGE||'home',[top,...rest]=h.split('-'),slug=rest.join('-');
   if(top!=='survey')editing=confirmDel=false;
-  const routes={home,players:playersPage,matches:matchesPage,maps:mapsPage,survey:surveyPage,community:communityPage,admin:adminPage,register:()=>curUser()?(location.href='survey.html',''):registerPage(),login:()=>curUser()?(location.href='survey.html',''):loginPage()};
+  const routes={home,players:playersPage,matches:matchesPage,maps:mapsPage,survey:surveyPage,community:communityPage,table:tablePage,bonus:bonusPage,game:window.gamePage,admin:adminPage,register:()=>curUser()?(location.href='survey.html',''):registerPage(),login:()=>curUser()?(location.href='survey.html',''):loginPage()};
   const html=routes[h]?routes[h]():top==='player'&&PBY[slug]?playerPage(PBY[slug]):top==='map'&&MAPBY[slug]?mapPage(MAPBY[slug]):`<section class="wrap authgrid" style="grid-template-columns:1fr"><div class="reveal"><h1>Сторінку не знайдено</h1><p class="lead" style="margin:1rem 0">Такої адреси немає на сайті.</p><a class="btn" href="index.html">На головну</a></div></section>`;
   if(!html&&curUser())return;
   const app=$('#app'),pr=$('#prog');

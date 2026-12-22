@@ -9,11 +9,38 @@
 | Лабораторна | Що зроблено | Файли |
 |---|---|---|
 | ЛР1–ЛР5 | Головна, гравці, матчі, карти, анкета з реєстрацією | `index.html`, `players.html`, `matches.html`, `maps.html`, `survey.html`, `script.js`, `style.css` |
-| ЛР6 | Анкета зберігається на сервері у файлах JSON | `lab6.php`, папка `survey/` |
+| ЛР6 | Анкета методом POST зберігається у файлах JSON і в базі даних | `lab6.php`, `admin.php`, `inc/`, `templates/`, `survey/`, `storage/` |
 | ЛР7 | Випадковий жарт з `jokes.txt` через XMLHttpRequest; анкета надсилається через XMLHttpRequest | `jokes.txt`, `api/save-survey.php`, розділ «Спільнота» у `script.js` |
-| ЛР7, бонус | Таблиця з власного файлу через jQuery, кнопка оновлення, сортування за `name` і `affiliation` | `data/lab7.json`, розділ «Спільнота» у `script.js` |
+| ЛР7, бонус | Таблиця з власного файлу через jQuery, кнопка оновлення, сортування за `name` і `affiliation` | `table.html`, `data/lab7.json` |
 | ЛР8 | PHP отримує JSON з відкритого REST API [JSONPlaceholder](https://jsonplaceholder.typicode.com/users) і з власного файлу, `json_decode()`, усі люди в одному масиві й одній таблиці | `lab8.php`, `data/lab8.json` |
 | ЛР8, бонус | `json.php` віддає анкети з ЛР6 у форматі JSON, `preview.php` отримує їх через `file_get_contents()` і будує таблицю | `json.php`, `preview.php` |
+
+## Бонусні завдання
+
+Той самий перелік є на сайті: [bonus.html](https://davidcekmariov-code.github.io/cs2-stats/bonus.html).
+
+| ЛР | Бонус із методички | Де виконано |
+|---|---|---|
+| 1 | Немає | — |
+| 2 | Поділ сторінки на шапку, бокову колонку, вміст і нижній колонтитул через div | `.layout` і `.side` на всіх сторінках |
+| 2 | Відповіді на запитання про теги | Усно на захисті |
+| 3 | Щонайменше 3 способи запустити localhost, один запустити | Перелік на `bonus.html`; запуск показати на захисті |
+| 4 | Меню-список без маркерів, у рядок, зі зміною фону під час наведення і натискання | `ul.menu`, правила `.menu` у `style.css` |
+| 5 | Браузерна міні-гра, доступна онлайн | `game.html`, `game.js` |
+| 6 | Хостинг з підтримкою PHP | Ще не зроблено, потрібен обліковий запис на хостингу |
+| 6 | HTML і PHP-функції в окремих файлах | `inc/functions.php`, папка `templates/` |
+| 6 | Відповіді в базі даних | `db()` і `saveAnswer()` у `inc/functions.php`, SQLite або MySQL |
+| 6 | `admin.php` з відповідями всіх користувачів | `admin.php` |
+| 6 | Вхід за логіном і паролем через `$_SESSION` | `loginAdmin()` у `inc/functions.php` |
+| 6 | Експорт і видалення відповідей | `admin.php`: CSV, JSON, кнопка «Видалити» |
+| 7 | Окрема сторінка з таблицею на jQuery, кнопка оновлення, два сортування, переваги jQuery | `table.html` |
+| 8 | `json.php`, розбір файлів анкет, `preview.php` | `json.php`, `preview.php` |
+
+### Перший вхід в admin.php
+
+1. Запустіть сайт у XAMPP і відкрийте http://localhost/cs2stats/admin.php.
+2. Придумайте логін і пароль. Пароль зберігається лише як хеш у `storage/admin.php`, у репозиторій цей файл не потрапляє.
+3. Для хостингу завантажте разом із сайтом і файл `storage/admin.php`: з інтернету створити адміністратора не можна.
 
 ## Збереження анкет і сторінка «Адмін»
 

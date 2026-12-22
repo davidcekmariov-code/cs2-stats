@@ -53,9 +53,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .logo:hover svg{transform:rotate(90deg) scale(1.12);filter:drop-shadow(0 0 7px var(--accent))}
 .logo:hover{text-shadow:0 0 16px color-mix(in srgb,var(--accent) 55%,transparent)}
 nav.main{display:flex;align-items:center;gap:.2rem;margin-left:auto}
-nav.main>a{display:flex;align-items:center;gap:.45rem;padding:.5rem .75rem;border-radius:8px;font-weight:500;font-size:.92rem;color:var(--muted);transition:color .2s,background .2s}
-nav.main>a:hover{color:var(--fg);background:var(--surface2)}
-nav.main>a[aria-current="page"]{color:var(--fg);box-shadow:inset 0 -2px 0 var(--accent);border-radius:8px 8px 0 0}
+/* ЛР4, бонус: меню-список без маркерів, у рядок, фон змінюється під час наведення і натискання */
+.menu{display:flex;align-items:center;gap:.2rem;margin:0;padding:0;list-style:none}
+.menu a{display:flex;align-items:center;gap:.45rem;padding:.5rem .75rem;border-radius:8px;font-weight:500;font-size:.92rem;color:var(--muted);transition:color .2s,background .2s}
+.menu a:hover{color:var(--fg);background:var(--surface2)}
+.menu a:active{color:var(--on-accent);background:var(--accent)}
+.menu a[aria-current="page"]{color:var(--fg);box-shadow:inset 0 -2px 0 var(--accent);border-radius:8px 8px 0 0}
 .ico{flex:none;transition:transform .28s cubic-bezier(.3,1.7,.5,1)}
 a:hover>.ico,button:hover>.ico,.hv:hover .ico{transform:scale(1.28)}
 .auth{display:flex;align-items:center;gap:.5rem;margin-left:.6rem;padding-left:.8rem;border-left:1px solid var(--line)}
@@ -65,7 +68,8 @@ a:hover>.ico,button:hover>.ico,.hv:hover .ico{transform:scale(1.28)}
 .burger{display:inline-flex}
 nav.main{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:.1rem;margin:0;padding:.6rem max(16px,env(safe-area-inset-right,0px)) 1rem max(16px,env(safe-area-inset-left,0px));background:var(--hdr);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
 .site.open nav.main{display:flex}
-nav.main>a[aria-current="page"]{border-radius:8px}
+.menu{flex-direction:column;align-items:stretch;gap:.1rem}
+.menu a[aria-current="page"]{border-radius:8px}
 .auth{margin:.5rem 0 0;padding:.8rem 0 0;border-left:0;border-top:1px solid var(--line)}
 }
 .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.7rem 1.2rem;border-radius:8px;border:1px solid transparent;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:.92rem;cursor:pointer;transition:transform .18s,box-shadow .25s,background .2s,border-color .2s}
@@ -305,3 +309,36 @@ radial-gradient(circle,color-mix(in srgb,var(--accent) 10%,var(--surface)),var(-
 #server-survey .btn,#server-survey-result{grid-column:1/-1}
 #joke-output{background:var(--surface2);border:1px solid var(--line);border-radius:10px;min-height:72px}
 @media(max-width:650px){#server-survey{grid-template-columns:1fr}}
+
+/* ЛР2, бонус: поділ сторінки на шапку, бокову колонку, основний вміст і нижній колонтитул */
+.layout{display:flex;flex-direction:column}
+.layout main{flex:1;min-width:0}
+.side{order:2;display:flex;flex-wrap:wrap;gap:1rem;padding:1rem 16px 0}
+.side-box{flex:1 1 220px;padding:1rem;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.side-box h3{margin-bottom:.6rem}
+.side-box ul{margin:0;padding:0;list-style:none}
+.side-box a{display:flex;justify-content:space-between;gap:.5rem;padding:.45rem .5rem;border-radius:6px;font-size:.92rem;color:var(--muted);transition:color .2s,background .2s}
+.side-box a:hover{color:var(--fg);background:var(--surface2)}
+.side-box b{font:600 .85rem var(--f-mono);color:var(--accent-ink)}
+@media (min-width:1100px){
+.hdr,.foot .wrap{max-width:1400px}
+.layout{flex-direction:row;align-items:flex-start;max-width:1400px;margin:0 auto}
+.side{order:0;flex:0 0 232px;flex-direction:column;flex-wrap:nowrap;position:sticky;top:64px;padding:2.5rem 0 0 16px}
+.side-box{flex:none}
+}
+@media (min-width:1100px) and (max-width:1399px){
+.mgrid{grid-template-columns:repeat(4,1fr)}
+.ptiles{grid-template-columns:repeat(3,1fr)}
+}
+
+/* ЛР5, бонус: міні-гра */
+.game-info{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-bottom:.8rem;color:var(--muted)}
+.game-info b{color:var(--fg);font:600 1.2rem var(--f-mono)}
+.game-field{position:relative;display:grid;place-items:center;height:min(60vh,440px);overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--surface);cursor:crosshair;touch-action:manipulation;user-select:none}
+.game-target{position:absolute;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle,var(--accent) 0 22%,var(--surface) 23% 45%,var(--accent) 46%)}
+
+/* Сторінка «Бонусні завдання» */
+.bonus{padding:1rem 0;border-bottom:1px solid var(--line)}
+.bonus:last-child{border-bottom:0;padding-bottom:0}
+.bonus b{display:block;margin-bottom:.25rem}
+.bonus code{font-family:var(--f-mono);font-size:.88em}

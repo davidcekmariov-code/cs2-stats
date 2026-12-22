@@ -1,2 +1,4 @@
 survey/*.json
+storage/*
+!storage/.htaccess
 .claude/
